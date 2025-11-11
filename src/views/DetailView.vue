@@ -233,7 +233,7 @@ function likeComment(cmt) {
     水平居中 (center)，但垂直方向请从顶部 (top) 开始显示，把底部裁掉。
     如果你想保留底部，请用 "center bottom"。
   */
-  object-position: center top; 
+  object-position: center bottom; 
   /* E: --- 新增这一行 --- */
 
   max-height: 500px;

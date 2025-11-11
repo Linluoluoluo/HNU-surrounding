@@ -16,15 +16,18 @@ function createMockData() {
       id: 1, // 唯一的 ID
       name: '巨井无限烧烤', // 你的店铺名
       category: '烧烤', // 你的分类 (确保这个分类也在 HomeView.vue 的 heroCats 数组里)
-      cover: '/images/j4.png', // 你的封面图 (确保这张图在 public/images/ 目录下)
+      cover: '/images/j2.jpg', // 你的封面图 (确保这张图在 public/images/ 目录下)
       gallery: [ // 你的图库
-        '/images/j1.png',
-        '/images/jujin.jpg'
+        '/images/j3.jpg',
+        '/images/j4.jpg',
+        '/images/j5.jpg',
+        '/images/j6.jpg',
+        
       ],
       rating: 4.8, // 真实评分
       price: 85, // 真实价格 (数字)
       distance: '0.5', // 真实距离 (字符串)
-      address: '海口市巨井无限烧烤', // 真实地址
+      address: '海口巨井无限烧烤', // 真实地址
       phone: '138-0001-0001', // 真实电话
       tags: ['烟火气', '味道赞'], // 手动填写标签
       liked: false, // 默认 false
@@ -90,35 +93,65 @@ function createMockData() {
   return data;
 }
 
-// S: --- 新增：模拟的帖子数据 ---
+
 function createMockPosts() {
-  const users = [
-    // 1. (重要) 给 user 添加 id，用于关注功能
-    { id: 1, name: '小陈爱旅游', avatar: 'https://picsum.photos/seed/user1/48/48' },
-    { id: 2, name: '美食家阿熊', avatar: 'https://picsum.photos/seed/user2/48/48' },
-    { id: 3, name: '城西Leo', avatar: 'https://picsum.photos/seed/user3/48/48' },
-    { id: 4, name: '是Susan呀', avatar: 'https://picsum.photos/seed/user4/48/48' },
-  ];
-  const titles = [ /* ... */ ];
-  const posts = [];
-  for (let i = 1; i <= 20; i++) {
-    const gallery = [ /* ... */ ];
-    
-    posts.push({
-      id: i,
-      user: users[i % users.length],
-      cover: gallery[0],
-      gallery: gallery,
-      title: titles[i % titles.length],
-      likes: rand(10, 1000),
+  
+  // 你不再需要 users, titles 和 for 循环了
+  // 你只需要一个数组：
+  const posts = [
+
+    // --- 第 1 个帖子 (示例) ---
+    {
+      id: 1, // 唯一的 ID
+      user: { // 博主信息
+        id: 1, // 博主唯一 ID (用于关注)
+        name: '羊了多', // 博主名字
+        avatar: 'https://picsum.photos/seed/user1/48/48' // 博主头像
+      },
+      cover: '/images/post_cover_1.jpg', // 你的帖子封面图 (确保在 public/images/ 目录下)
+      gallery: [ // 你的帖子图库
+        '/images/post_cover_1.jpg',
+        '/images/post_detail_1.jpg',
+        '/images/post_detail_2.jpg'
+      ],
+      title: '这家新开的店绝了，氛围感拉满！', // 你的帖子标题
+      likes: 520, // 真实点赞数
+      isLiked: false, // 默认 false
+      isStarred: false, // 默认 false
+      comments: [ // 真实的评论 (或留空 [])
+        { id: 1, user: '路人甲', avatar: 'https://picsum.photos/seed/c1/48/48', content: '哇，看起来好棒！马上去！', likes: 15, isLiked: false, ts: Date.now() - 8.64e7 },
+      ]
+    },
+
+    // --- 第 2 个帖子 (示例) ---
+    {
+      id: 2,
+      user: {
+        id: 2,
+        name: '美食家阿熊',
+        avatar: 'https://picsum.photos/seed/user2/48/48'
+      },
+      cover: '/images/post_cover_2.jpg',
+      gallery: [
+        '/images/post_cover_2.jpg'
+      ],
+      title: '周末探店VLOG | 终于吃到这家网红餐厅',
+      likes: 1024,
       isLiked: false,
-      isStarred: false, // 2. 新增 'isStarred' 属性
-      comments: [ /* ... */ ]
-    });
-  }
+      isStarred: false,
+      comments: [
+        { id: 1, user: '路人甲', avatar: 'https://picsum.photos/seed/c1/48/48', content: '哇，看起来好棒！马上去！', likes: 15, isLiked: false, ts: Date.now() - 8.64e7 },
+        { id: 2, user: '路人乙', avatar: 'https://picsum.photos/seed/c2/48/48', content: '这家我去过，真的不错，推荐！', likes: 8, isLiked: false, ts: Date.now() - 1.728e8 },
+      ]
+    },
+
+    // --- 在这里继续添加你的第 3, 4, 5... 个帖子 ---
+
+  ];
+  
   return posts;
 }
-// E: --- 新增：模拟的帖子数据 ---
+// E: --- 替换这个函数：使用你自己的真实帖子数据 ---
 
 
 export const useMainStore = defineStore('main', {
